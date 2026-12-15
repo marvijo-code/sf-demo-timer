@@ -22,7 +22,91 @@
   </div>
   <div id="sessions">Sessions completed: 0</div>
   <script>
-    // The buttons do nothing yet. That is the job: see issue #1.
+    var TOTAL_SECONDS = 25 * 60;
+    var STORAGE_KEY = "pomodoro-sessions";
+    var remainingSeconds = TOTAL_SECONDS;
+    var timerId = null;
+    var sessions = loadSessions();
+
+    var displayEl = document.getElementById("display");
+    var sessionsEl = document.getElementById("sessions");
+
+    function loadSessions() {
+      try {
+        var saved = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+        return isNaN(saved) || saved < 0 ? 0 : saved;
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function saveSessions() {
+      try {
+        localStorage.setItem(STORAGE_KEY, String(sessions));
+      } catch (e) {
+        // Storage may be unavailable; the on-page count still updates.
+      }
+    }
+
+    function formatTime(totalSeconds) {
+      var minutes = Math.floor(totalSeconds / 60);
+      var seconds = totalSeconds % 60;
+      var mm = String(minutes).padStart(2, "0");
+      var ss = String(seconds).padStart(2, "0");
+      return mm + ":" + ss;
+    }
+
+    function renderDisplay() {
+      displayEl.textContent = formatTime(remainingSeconds);
+    }
+
+    function renderSessions() {
+      sessionsEl.textContent = "Sessions completed: " + sessions;
+    }
+
+    function stopTimer() {
+      if (timerId !== null) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function tick() {
+      if (remainingSeconds > 0) {
+        remainingSeconds -= 1;
+      }
+      renderDisplay();
+      if (remainingSeconds === 0) {
+        stopTimer();
+        sessions += 1;
+        saveSessions();
+        renderSessions();
+      }
+    }
+
+    document.getElementById("btn-start").addEventListener("click", function () {
+      if (timerId !== null) {
+        return;
+      }
+      if (remainingSeconds === 0) {
+        remainingSeconds = TOTAL_SECONDS;
+        renderDisplay();
+      }
+      timerId = setInterval(tick, 1000);
+    });
+
+    document.getElementById("btn-pause").addEventListener("click", function () {
+      stopTimer();
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", function () {
+      stopTimer();
+      remainingSeconds = TOTAL_SECONDS;
+      renderDisplay();
+    });
+
+    renderDisplay();
+    renderSessions();
   </script>
 </body>
 </html>
