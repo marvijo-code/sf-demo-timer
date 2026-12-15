@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pomodoro Timer</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #101418; color: #e8eef2;
+         display: flex; flex-direction: column; align-items: center; padding-top: 12vh; }
+  #display { font-size: 96px; font-variant-numeric: tabular-nums; }
+  button { font-size: 20px; margin: 8px; padding: 10px 22px; border-radius: 10px;
+           border: 0; cursor: pointer; }
+  #sessions { font-size: 20px; opacity: 0.85; margin-top: 16px; }
+</style>
+</head>
+<body>
+  <h1>Pomodoro Timer</h1>
+  <div id="display">25:00</div>
+  <div>
+    <button id="btn-start" type="button">Start</button>
+    <button id="btn-pause" type="button">Pause</button>
+    <button id="btn-reset" type="button">Reset</button>
+  </div>
+  <div id="sessions">Sessions completed: 0</div>
+  <script>
+    // The buttons do nothing yet. That is the job: see issue #1.
+  </script>
+</body>
+</html>
